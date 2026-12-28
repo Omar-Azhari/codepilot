@@ -1,0 +1,108 @@
+/*
+ * CodePilot design tokens. One theme: "engineering notebook" on warm parchment.
+ * Components use these semantic names only; raw hex values live here and nowhere else.
+ * Contrast (WCAG 2.2): ink-1..3 >= 4.5:1 on surface-page and surface-panel; ink-4 is
+ * decorative only. Accent and severity inks >= 4.5:1 on their soft backgrounds.
+ */
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --surface-page: #f3f0e8;
+  --surface-panel: #faf8f3;
+  --surface-raised: #ffffff;
+  --surface-sunken: #ebe7dd;
+  --surface-code: #fdfcf9;
+  --surface-hover: #ede9df;
+  --surface-selected: #e2e8f4;
+  --surface-overlay: rgb(27 29 33 / 0.38);
+
+  /* Ink */
+  --ink-1: #1b1d21;
+  --ink-2: #3e434c;
+  --ink-3: #5a606b;
+  --ink-4: #8b9099;
+  --ink-inverse: #fbfaf6;
+
+  /* Rules (borders) */
+  --rule-1: #dcd6c9;
+  --rule-2: #c6bdac;
+  --rule-strong: #9e9585;
+
+  /* Accent: restrained ink blue for actions, links, focus, selection */
+  --accent: #1f4db3;
+  --accent-hover: #183e92;
+  --accent-soft: #e2e8f5;
+  --accent-ink: #173a87;
+  --focus-ring: 0 0 0 2px var(--surface-raised), 0 0 0 4px #1f4db3;
+
+  /* Evidence: oxide orange marks lines that a finding points at */
+  --evidence: #b0411a;
+  --evidence-soft: #f6e2d6;
+  --evidence-line: #fcf0e8;
+  --evidence-ink: #8c3214;
+
+  /* Diff */
+  --diff-add-bg: #e9f2e4;
+  --diff-add-num: #d5e7cc;
+  --diff-add-ink: #22582a;
+  --diff-del-bg: #f8e8e4;
+  --diff-del-num: #efd2cb;
+  --diff-del-ink: #8a2a20;
+  --diff-hunk-bg: #eceef2;
+  --diff-hunk-ink: #485062;
+  --diff-empty: #f1eee7;
+
+  /* Severity (always paired with a text label) */
+  --sev-high: #9a2115;
+  --sev-high-soft: #f5dfda;
+  --sev-medium: #845000;
+  --sev-medium-soft: #f4e6cd;
+  --sev-low: #2c5280;
+  --sev-low-soft: #dfe7f1;
+  --sev-info: #4f5660;
+  --sev-info-soft: #e6e4df;
+
+  /* Status */
+  --ok: #276336;
+  --ok-soft: #dfeee2;
+  --warn: #845000;
+  --warn-soft: #f4e6cd;
+  --danger: #9a2115;
+  --danger-soft: #f5dfda;
+  --neutral-soft: #e6e3dc;
+
+  /* Type */
+  --font-ui: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-md: 0.875rem;
+  --text-lg: 1rem;
+  --text-xl: 1.1875rem;
+  --text-2xl: 1.5rem;
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --code-size: 0.78125rem;
+  --code-leading: 1.55;
+
+  /* Space (4px grid) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+
+  --radius-1: 3px;
+  --radius-2: 5px;
+  --shadow-pop: 0 1px 2px rgb(27 29 33 / 0.08), 0 8px 24px rgb(27 29 33 / 0.12);
+
+  --topbar-h: 48px;
+  --sidenav-w: 208px;
+  --inspector-w: 380px;
+  --tree-w: 272px;
+}

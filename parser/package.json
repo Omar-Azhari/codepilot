@@ -1,0 +1,18 @@
+{
+  "name": "@codepilot/parser",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bounded, side-effect-free TypeScript/JavaScript fact extractor used by the CodePilot worker. Reads JSON on stdin, writes JSON on stdout.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "semver": "7.8.6",
+    "typescript": "5.9.3"
+  }
+}

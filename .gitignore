@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+backend/.venv/
+.venv/
+
+# Build output
+frontend/.next/
+frontend/out/
+*.tsbuildinfo
+dist/
+build/
+*.egg-info/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local data and logs
+.devdata/
+*.log
+
+# Test output
+test-results/
+playwright-report/
+blob-report/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,17 @@
+{
+  "name": "codepilot",
+  "private": true,
+  "scripts": {
+    "setup": "node scripts/devstack.mjs setup",
+    "dev": "node scripts/devstack.mjs dev",
+    "reset": "node scripts/devstack.mjs reset",
+    "test:backend": "node scripts/devstack.mjs test-backend",
+    "eval": "node scripts/devstack.mjs eval",
+    "e2e": "playwright test",
+    "screenshots": "node scripts/screenshots.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "embedded-postgres": "18.7.0-beta.19"
+  }
+}

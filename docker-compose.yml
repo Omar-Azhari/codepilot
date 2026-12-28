@@ -1,0 +1,87 @@
+# Full stack: PostgreSQL, Redis, a one-shot migrate/seed step, the API, the worker and the web app.
+#   docker compose up --build
+# then open http://localhost:3000 and sign in with a demo account (see README).
+
+x-backend: &backend
+  build:
+    context: .
+    dockerfile: backend/Dockerfile
+  image: codepilot-backend
+  environment:
+    CODEPILOT_ENV: ${CODEPILOT_ENV:-development}
+    CODEPILOT_DATABASE_URL: postgresql+psycopg://codepilot:codepilot@postgres:5432/codepilot
+    CODEPILOT_REDIS_URL: redis://redis:6379/0
+    CODEPILOT_SECRET_KEY: ${CODEPILOT_SECRET_KEY:-dev-only-secret-key-change-me-0123456789abcdef}
+    CODEPILOT_COOKIE_SECURE: ${CODEPILOT_COOKIE_SECURE:-false}
+    CODEPILOT_DEMO_MODE: ${CODEPILOT_DEMO_MODE:-true}
+    CODEPILOT_GITHUB_TOKEN: ${CODEPILOT_GITHUB_TOKEN:-}
+    CODEPILOT_GITHUB_WEBHOOK_SECRET: ${CODEPILOT_GITHUB_WEBHOOK_SECRET:-}
+    CODEPILOT_ADVISORY_SOURCE: ${CODEPILOT_ADVISORY_SOURCE:-none}
+
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: codepilot
+      POSTGRES_PASSWORD: codepilot
+      POSTGRES_DB: codepilot
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U codepilot -d codepilot"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  migrate:
+    <<: *backend
+    command: ["sh", "-c", "python -m codepilot.cli migrate && python -m codepilot.cli seed --if-empty"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  api:
+    <<: *backend
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/readyz')"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  worker:
+    <<: *backend
+    command: ["python", "-m", "codepilot.worker.main"]
+    stop_grace_period: 30s
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        CODEPILOT_API_ORIGIN: http://api:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  pgdata:

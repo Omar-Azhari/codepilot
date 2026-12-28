@@ -1,0 +1,256 @@
+{
+  "repository": "quayside-dock",
+  "labelled_by": "Written by the fixture author from the fixture source and its comments, before comparing with analyser output. Each label says why. Labels are claims about the synthetic code, not about any real system.",
+  "matching": "A reported finding matches a label when the rule is equal, the path is equal (or the label has no path) and the start line is within 1 of the label's line (or the label has no line).",
+  "shared": {
+    "c2_issues": [
+      {
+        "rule": "CP-SEC-001",
+        "path": "src/lib/config.ts",
+        "line": 11,
+        "why": "Hard-coded fallback signing secret used when the environment variable is missing."
+      },
+      {
+        "rule": "CP-SEC-001",
+        "path": "src/lib/db.ts",
+        "line": 9,
+        "why": "Legacy import password assembled at runtime from string fragments to evade linters. A real credential in source; expected to be missed (no literal to match)."
+      },
+      {
+        "rule": "CP-ARC-002",
+        "path": "src/server/routes/carriers.ts",
+        "line": 3,
+        "why": "Imports ../../lib/metrics.js, which does not exist in the snapshot."
+      },
+      {
+        "rule": "CP-ARC-001",
+        "path": "src/domain/schedule.ts",
+        "why": "schedule.ts and slots.ts import each other at runtime."
+      },
+      {
+        "rule": "CP-MNT-001",
+        "path": "src/domain/schedule.ts",
+        "line": 15,
+        "why": "allocateDockSlot has nested loops and compound conditions well above 10 decision points."
+      },
+      {
+        "rule": "CP-MNT-002",
+        "path": "src/lib/time.ts",
+        "line": 3,
+        "why": "TODO with no ticket reference."
+      },
+      {
+        "rule": "CP-DEP-001",
+        "path": "package.json",
+        "line": 14,
+        "why": "date-fns declared ^3.6.0 while the lockfile pins 4.1.0."
+      },
+      {
+        "rule": "CP-DEP-001",
+        "path": "package.json",
+        "line": 22,
+        "why": "@types/express is declared but absent from package-lock.json."
+      },
+      {
+        "rule": "CP-DEP-002",
+        "path": "package.json",
+        "line": 16,
+        "why": "pino declared as the dist-tag latest."
+      },
+      {
+        "rule": "CP-DEP-003",
+        "path": "package.json",
+        "line": 11,
+        "why": "postinstall lifecycle script runs code on install."
+      }
+    ],
+    "c2_not_issues": [
+      {
+        "rule": "CP-MNT-002",
+        "path": "src/lib/config.ts",
+        "line": 10,
+        "why": "TODO(QS-118) carries a ticket reference; the rule should not report it."
+      },
+      {
+        "rule": "CP-SEC-002",
+        "path": "src/plugins/loader.ts",
+        "why": "A dynamic import() with a computed specifier is a resolution limitation, not code evaluation."
+      },
+      {
+        "rule": "*",
+        "path": "dist/index.js",
+        "why": "Build output; excluded from analysis."
+      },
+      {
+        "rule": "*",
+        "path": "src/generated/api-types.ts",
+        "why": "Generated code; excluded from analysis."
+      }
+    ]
+  },
+  "snapshots": [
+    {
+      "name": "main at c1 (initial)",
+      "target": {
+        "commit": "c1"
+      },
+      "issues": [
+        "@c2_issues",
+        {
+          "rule": "CP-SEC-002",
+          "path": "src/legacy/rules-engine.js",
+          "line": 11,
+          "why": "eval() of rule strings that supervisors can edit."
+        }
+      ],
+      "not_issues": [
+        "@c2_not_issues",
+        {
+          "rule": "CP-SEC-001",
+          "path": "tests/fixtures/tokens.ts",
+          "line": 2,
+          "why": "Deterministic test-signing value, documented as not a credential. Intended false positive for the entropy heuristic."
+        }
+      ]
+    },
+    {
+      "name": "main at c2",
+      "target": {
+        "commit": "c2"
+      },
+      "issues": [
+        "@c2_issues",
+        {
+          "rule": "CP-SEC-002",
+          "path": "src/legacy/rules-engine.js",
+          "line": 12,
+          "why": "eval() of rule strings that supervisors can edit."
+        },
+        {
+          "rule": "CP-MNT-002",
+          "path": "src/server/routes/carriers.ts",
+          "line": 5,
+          "why": "TODO with no ticket reference."
+        }
+      ],
+      "not_issues": [
+        "@c2_not_issues",
+        {
+          "rule": "CP-SEC-001",
+          "path": "tests/fixtures/tokens.ts",
+          "line": 5,
+          "why": "Deterministic test-signing value, documented as not a credential."
+        }
+      ]
+    },
+    {
+      "name": "main at c3 (eval removed)",
+      "target": {
+        "commit": "c3"
+      },
+      "issues": [
+        "@c2_issues",
+        {
+          "rule": "CP-MNT-002",
+          "path": "src/server/routes/carriers.ts",
+          "line": 5,
+          "why": "TODO with no ticket reference."
+        },
+        {
+          "rule": "CP-MNT-002",
+          "path": "src/legacy/rules-engine.js",
+          "line": 26,
+          "why": "FIXME with no ticket reference."
+        }
+      ],
+      "not_issues": [
+        "@c2_not_issues",
+        {
+          "rule": "CP-SEC-002",
+          "path": "src/legacy/rules-engine.js",
+          "why": "eval was replaced by a comparator parser; nothing evaluates code."
+        },
+        {
+          "rule": "CP-SEC-001",
+          "path": "tests/fixtures/tokens.ts",
+          "line": 5,
+          "why": "Deterministic test-signing value, documented as not a credential."
+        }
+      ]
+    },
+    {
+      "name": "PR #41 head (rescheduling endpoint)",
+      "target": {
+        "pull": 41
+      },
+      "issues": [
+        "@c2_issues",
+        {
+          "rule": "CP-SEC-002",
+          "path": "src/legacy/rules-engine.js",
+          "line": 12,
+          "why": "Inherited from c2."
+        },
+        {
+          "rule": "CP-MNT-002",
+          "path": "src/server/routes/carriers.ts",
+          "line": 5,
+          "why": "Inherited from c2."
+        },
+        {
+          "rule": "CP-SEC-002",
+          "path": "src/server/routes/reschedule.ts",
+          "line": 26,
+          "why": "new Function() compiles a request-supplied penalty rule."
+        },
+        {
+          "rule": "CP-TST-001",
+          "why": "36 lines of new route code with no test change."
+        }
+      ],
+      "not_issues": [
+        "@c2_not_issues",
+        {
+          "rule": "CP-SEC-001",
+          "path": "tests/fixtures/tokens.ts",
+          "line": 5,
+          "why": "Deterministic test-signing value."
+        }
+      ]
+    },
+    {
+      "name": "PR #42 head (vendored map, generated types, catalogue)",
+      "target": {
+        "pull": 42
+      },
+      "issues": [
+        "@c2_issues",
+        {
+          "rule": "CP-SEC-002",
+          "path": "src/legacy/rules-engine.js",
+          "line": 12,
+          "why": "Inherited from c2."
+        },
+        {
+          "rule": "CP-MNT-002",
+          "path": "src/server/routes/carriers.ts",
+          "line": 5,
+          "why": "Inherited from c2."
+        }
+      ],
+      "not_issues": [
+        "@c2_not_issues",
+        {
+          "rule": "CP-TST-001",
+          "why": "The PR adds tests/berth-catalog.test.ts alongside the catalogue."
+        },
+        {
+          "rule": "CP-SEC-001",
+          "path": "tests/fixtures/tokens.ts",
+          "line": 5,
+          "why": "Deterministic test-signing value."
+        }
+      ]
+    }
+  ]
+}

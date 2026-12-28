@@ -1,0 +1,64 @@
+{
+  "key": "quayside-dock",
+  "name": "quayside-dock",
+  "description": "Loading-dock appointment scheduler: Express API, scheduling domain and a small React dock-office client.",
+  "default_branch": "main",
+  "visibility": "private",
+  "synthetic": true,
+  "commits": [
+    { "id": "c1", "parent": null, "layer": "c1", "branch": "main", "author": "Rhea Okafor", "date": "2026-10-06T09:12:00Z", "message": "Initial scheduler service and dock-office client" },
+    { "id": "c2", "parent": "c1", "layer": "c2", "branch": "main", "author": "Tomas Moreau", "date": "2026-11-18T14:40:00Z", "message": "Cache carrier list for the dock office (#38)" },
+    { "id": "c3", "parent": "c2", "layer": "c3", "branch": "main", "author": "Lena Varga", "date": "2026-12-09T10:05:00Z", "message": "Replace eval in carrier rules with a comparator parser (#43)" },
+    { "id": "pr41", "parent": "c2", "layer": "pr41", "branch": "feature/reschedule-missed", "author": "Sam Kowalczyk", "date": "2026-12-15T16:22:00Z", "message": "Add rescheduling endpoint for missed appointments" },
+    { "id": "pr42", "parent": "c2", "layer": "pr42", "branch": "chore/berth-catalogue", "author": "Tomas Moreau", "date": "2026-12-17T08:51:00Z", "message": "Vendor dock map, regenerate API types, add berth catalogue" },
+    { "id": "pr44", "parent": "c3", "layer": "pr44", "branch": "docs/overnight-runbook", "author": "Rhea Okafor", "date": "2026-12-19T11:30:00Z", "message": "Document the overnight shift" }
+  ],
+  "branches": {
+    "main": "c3",
+    "feature/reschedule-missed": "pr41",
+    "chore/berth-catalogue": "pr42",
+    "docs/overnight-runbook": "pr44"
+  },
+  "pull_requests": [
+    {
+      "number": 41,
+      "title": "Add rescheduling endpoint for missed appointments",
+      "author": "sam.kowalczyk",
+      "state": "open",
+      "base_branch": "main", "base": "c2",
+      "head_branch": "feature/reschedule-missed", "head": "pr41",
+      "created_at": "2026-12-15T16:25:00Z",
+      "body": "Carriers that miss their window can be moved to the next free dock slot. Supervisors can attach a penalty rule.\n\nCloses QS-131."
+    },
+    {
+      "number": 42,
+      "title": "Vendor dock map, regenerate API types, add berth catalogue",
+      "author": "tomas.moreau",
+      "state": "open",
+      "base_branch": "main", "base": "c2",
+      "head_branch": "chore/berth-catalogue", "head": "pr42",
+      "created_at": "2026-12-17T08:55:00Z",
+      "body": "Large mechanical change: new dock map image, regenerated OpenAPI types and the 1,600-row berth catalogue from the yard survey."
+    },
+    {
+      "number": 43,
+      "title": "Replace eval in carrier rules with a comparator parser",
+      "author": "lena.varga",
+      "state": "merged",
+      "base_branch": "main", "base": "c2",
+      "head_branch": "fix/rules-engine-eval", "head": "c3",
+      "created_at": "2026-12-04T13:10:00Z",
+      "body": "Rules are now compiled from a fixed grammar (`carrier.<field> <op> <literal>`). Adds tests for the parser."
+    },
+    {
+      "number": 44,
+      "title": "Document the overnight shift",
+      "author": "rhea.okafor",
+      "state": "open",
+      "base_branch": "main", "base": "c3",
+      "head_branch": "docs/overnight-runbook", "head": "pr44",
+      "created_at": "2026-12-19T11:34:00Z",
+      "body": "Adds the overnight section to the dock office runbook."
+    }
+  ]
+}

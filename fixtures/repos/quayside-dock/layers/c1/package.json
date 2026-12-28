@@ -1,0 +1,26 @@
+{
+  "name": "quayside-dock",
+  "version": "0.9.2",
+  "private": true,
+  "description": "Loading-dock appointment scheduler for the Quayside fulfilment centre.",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "postinstall": "node scripts/postinstall.js"
+  },
+  "dependencies": {
+    "date-fns": "^3.6.0",
+    "express": "^4.19.2",
+    "pino": "latest",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "typescript": "~5.4.5",
+    "vitest": "^1.6.0"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "invoice-portal",
+  "version": "2.3.0",
+  "private": true,
+  "type": "module",
+  "dependencies": { "zod": "^3.23.8" }
+}

@@ -1,0 +1,16 @@
+{
+  "key": "invoice-portal",
+  "name": "invoice-portal",
+  "description": "Renders customer invoices for the Northwind billing team.",
+  "default_branch": "main",
+  "visibility": "private",
+  "synthetic": true,
+  "commits": [
+    { "id": "c1", "parent": null, "layer": "c1", "branch": "main", "author": "Kofi Mensah", "date": "2026-11-02T10:00:00Z", "message": "Invoice renderer" },
+    { "id": "pr7", "parent": "c1", "layer": "pr7", "branch": "feature/due-date", "author": "Kofi Mensah", "date": "2026-12-01T09:00:00Z", "message": "Show due date on invoices" }
+  ],
+  "branches": { "main": "c1", "feature/due-date": "pr7" },
+  "pull_requests": [
+    { "number": 7, "title": "Show due date on invoices", "author": "kofi.mensah", "state": "open", "base_branch": "main", "base": "c1", "head_branch": "feature/due-date", "head": "pr7", "created_at": "2026-12-01T09:05:00Z", "body": "Adds an optional due date." }
+  ]
+}

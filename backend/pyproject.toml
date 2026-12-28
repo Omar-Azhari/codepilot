@@ -1,0 +1,72 @@
+[project]
+name = "codepilot"
+version = "1.0.0"
+description = "CodePilot API, analysis pipeline and worker"
+requires-python = ">=3.13"
+readme = "../README.md"
+license = { text = "UNLICENSED" }
+dependencies = [
+  "fastapi==0.168.4",
+  "uvicorn[standard]==0.58.0",
+  "sqlalchemy==2.1.10",
+  "psycopg[binary]==3.3.11",
+  "alembic==1.20.1",
+  "pydantic==2.14.4",
+  "pydantic-settings==2.16.4",
+  "argon2-cffi==25.1.0",
+  "cryptography==51.0.1",
+  "httpx==0.29.0",
+  "redis==8.2.1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==9.2.0",
+  "fakeredis==2.42.0",
+  "ruff==0.17.8",
+  "mypy==2.5.0",
+  "pip-audit==2.10.1",
+]
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["codepilot*"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py313"
+
+[tool.ruff.lint.pycodestyle]
+# The formatter wraps code at 110; long user-facing strings may run to 140.
+max-line-length = 140
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
+ignore = [
+  "UP046",  # pydantic generic models keep the explicit Generic[T] form
+  "S101",   # assert is fine in tests
+  "S311",   # random is not used for security
+  "RUF012", # SQLAlchemy class attributes
+  "B008",   # FastAPI Depends() in defaults is the documented pattern
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S105", "S106", "S108", "S603", "S607"]
+"migrations/**" = ["E501"]
+
+[tool.mypy]
+python_version = "3.13"
+packages = ["codepilot"]
+ignore_missing_imports = true
+check_untyped_defs = true
+warn_unused_ignores = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+  "db: needs a PostgreSQL database (CODEPILOT_TEST_DATABASE_URL)",
+]

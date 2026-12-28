@@ -1,0 +1,17 @@
+{
+  // Build configuration for the scheduler service and the dock-office web client.
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "jsx": "react-jsx",
+    "strict": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"],
+      "@lib/*": ["src/lib/*"]
+    },
+    "outDir": "dist"
+  },
+  "include": ["src", "tests"]
+}

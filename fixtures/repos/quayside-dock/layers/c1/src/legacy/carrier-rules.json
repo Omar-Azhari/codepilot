@@ -1,0 +1,6 @@
+{
+  "blocking": [
+    { "id": "late-carrier", "expression": "carrier.onTimeRate < 0.8" },
+    { "id": "embargoed-scac", "expression": "carrier.scac === 'XQZT'" }
+  ]
+}
