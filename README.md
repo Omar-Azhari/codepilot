@@ -1,5 +1,7 @@
 # CodePilot
 
+[![CI](https://github.com/Omar-Azhari/codepilot/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Omar-Azhari/codepilot/actions/workflows/ci.yml)
+
 CodePilot is a review workbench for TypeScript and JavaScript repositories. It takes a
 read-only snapshot of an exact commit, parses it with the TypeScript compiler API, runs a
 small set of documented static-analysis rules and builds the real import graph. Reviewers
