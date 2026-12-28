@@ -7,8 +7,9 @@ backend/.venv/
 frontend/.next/
 frontend/out/
 *.tsbuildinfo
-dist/
-build/
+/dist/
+parser/dist/
+/build/
 *.egg-info/
 
 # Python caches
