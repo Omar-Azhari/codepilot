@@ -62,7 +62,9 @@ def safe_join(root: Path, rel: str) -> Path:
             st = os.lstat(current)
         except FileNotFoundError:
             raise UnsafePathError("path does not exist") from None
-        if stat.S_ISLNK(st.st_mode) or (hasattr(st, "st_reparse_tag") and st.st_reparse_tag):
+        # st_reparse_tag only exists on Windows (junctions and other reparse points).
+        reparse_tag: int = getattr(st, "st_reparse_tag", 0)
+        if stat.S_ISLNK(st.st_mode) or reparse_tag:
             raise UnsafePathError("symlink or reparse point in path")
     resolved = current.resolve(strict=True)
     if not resolved.is_relative_to(root_resolved):
