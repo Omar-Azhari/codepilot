@@ -3,6 +3,7 @@ name = "codepilot"
 version = "1.0.0"
 description = "CodePilot API, analysis pipeline and worker"
 requires-python = ">=3.13"
+license = "MIT"
 dependencies = [
   "fastapi==0.168.4",
   "uvicorn[standard]==0.58.0",

@@ -178,3 +178,7 @@ numbers describe a small synthetic corpus I labelled myself, not accuracy on rea
 - Advisory data depends on OSV and is off by default.
 - Writing back to GitHub (comments, statuses) is deliberately not implemented.
 - Static analysis is not a security review.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

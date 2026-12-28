@@ -1,6 +1,7 @@
 {
   "name": "codepilot",
   "private": true,
+  "license": "MIT",
   "scripts": {
     "setup": "node scripts/devstack.mjs setup",
     "dev": "node scripts/devstack.mjs dev",

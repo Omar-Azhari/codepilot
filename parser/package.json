@@ -4,7 +4,7 @@
   "private": true,
   "description": "Bounded, side-effect-free TypeScript/JavaScript fact extractor used by the CodePilot worker. Reads JSON on stdin, writes JSON on stdout.",
   "type": "module",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "engines": {
     "node": ">=22"
   },
