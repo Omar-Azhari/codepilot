@@ -145,7 +145,7 @@ jobs:
         run: |
           npm run build
           nohup npx next start --port 3040 --hostname 127.0.0.1 > ../web.log 2>&1 &
-          npx --yes wait-on@8 --timeout 60000 http://127.0.0.1:3040/login http://127.0.0.1:8040/readyz
+          npx --yes wait-on@8 --timeout 60000 http-get://127.0.0.1:3040/login http-get://127.0.0.1:8040/readyz
       - name: Playwright
         run: npx playwright test
       - name: Upload report and logs
